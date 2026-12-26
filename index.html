@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casefiles Dullsville test builds</title>
+<meta name="description" content="Download the test builds of Casefiles Dullsville, a pixel detective game for Android and Windows, see what changed in each one, and report problems by voice or in writing.">
+<meta property="og:title" content="Casefiles Dullsville test builds">
+<meta property="og:description" content="Play a test build, then say what's wrong with it. For Android and Windows.">
+<!-- og:image has to be a full address, or the picture won't show when the link is shared -->
+<meta property="og:image" content="https://raw.githubusercontent.com/gh0stfish/casefiles-dullsville-test-builds/main/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17121a">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top" id="top">
+  <nav aria-label="On this page">
+    <a href="#download">Download</a>
+    <a href="#builds">What's new</a>
+    <a href="#install">Install</a>
+    <a href="#report">Report</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="download">
+    <img class="view" src="img/town.png" width="480" height="270" alt="Dullsville town hall at dusk, with lamps coming on, parked cars and people walking past.">
+    <div class="sheet cover">
+      <h1>
+        <img src="img/casefiles_page.png" width="127" height="20" alt="Casefiles">
+        <img src="img/dullsville_page.png" width="192" height="26" alt="Dullsville">
+      </h1>
+      <p class="lead">Todd used to read crime scenes. Now he reads cereal boxes.</p>
+      <p>These are the test builds of a pixel detective game. Play one, then say what's wrong with it.</p>
+      <div id="latest"></div>
+    </div>
+  </section>
+
+  <section class="desk" id="builds">
+    <div class="wide">
+      <h2>What's new</h2>
+      <div id="list"></div>
+      <div class="photos">
+        <figure><img src="img/shop.png" width="360" height="203" loading="lazy" alt="Todd's shop from above: the till, a customer and the shelves."><figcaption>The shop</figcaption></figure>
+        <figure><img src="img/street.png" width="480" height="270" loading="lazy" alt="The street outside the shop at night, with lit windows and cars."><figcaption>The walk home</figcaption></figure>
+        <figure><img src="img/phone.png" width="480" height="216" loading="lazy" alt="Todd crossing a road in Dullsville on a phone, with the stick on the left and paper buttons on the right."><figcaption>Dullsville, on a phone</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="desk" id="install">
+    <div class="wide">
+      <h2>How to install</h2>
+      <div class="pair">
+        <div class="sheet">
+          <h3>Android phone</h3>
+          <ol>
+            <li>Tap <b>Download for Android</b> on the phone itself. It's a big file, so use Wi-Fi.</li>
+            <li>When it's done, open it from your browser's downloads.</li>
+            <li>Android asks whether this browser may install apps. Allow it, then go back. You can turn that off again afterwards.</li>
+            <li>Play Protect may warn you, because the game isn't on the Play Store. Only carry on if you got the file from this page.</li>
+          </ol>
+          <p class="slip"><b>It cancels by itself?</b> On one phone, the My Files app did that. Opening the same file from another file app, Xender, worked.</p>
+          <p>Needs Android 7 or newer. There's no iPhone version.</p>
+        </div>
+        <div class="sheet">
+          <h3>Windows PC</h3>
+          <ol>
+            <li>Press <b>Download for Windows</b>.</li>
+            <li>Right-click the zip and choose <b>Extract All</b>.</li>
+            <li>Open the new folder and start <b>Casefiles Dullsville</b>.</li>
+            <li>Windows may say it "protected your PC", because the game is new and unsigned. If you got it from this page, press <b>More info</b>, then <b>Run anyway</b>.</li>
+          </ol>
+          <p>Needs Windows 10 or 11, 64-bit.</p>
+        </div>
+      </div>
+      <p class="aside"><b>Already have an older build?</b> Install the new one over it. Don't uninstall first on a phone, or your saved game goes too.</p>
+    </div>
+  </section>
+
+  <section class="desk" id="report">
+    <div class="wide">
+      <h2>Report a problem</h2>
+      <div class="sheet form">
+        <!-- Netlify reads this form when the site goes online, and keeps what people send. -->
+        <form id="form" name="report" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="website">
+          <input type="hidden" name="form-name" value="report">
+          <p class="trap" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+
+          <p class="intro">Say it or type it, whichever is easier. You can do both.</p>
+
+          <div class="two">
+            <div class="tape" id="tape">
+              <h3>Say it</h3>
+              <div class="deck" id="deck" hidden>
+                <button type="button" class="rec" id="rec" aria-describedby="tape-says"><i></i><span id="rec-word">Record</span></button>
+                <button type="button" class="small" id="again" hidden>Delete it</button>
+                <span class="clock" id="clock">0:00</span>
+                <div class="level" aria-hidden="true"><i id="level"></i></div>
+              </div>
+              <p id="tape-says" role="status">Up to 5 minutes. You can listen to it before you send it.</p>
+              <p class="pick">
+                <label for="voice" id="voice-word">Or choose a recording you already have</label>
+                <input type="file" id="voice" name="voice" accept="audio/*">
+              </p>
+            </div>
+
+            <div class="typed">
+              <h3><label for="message">Type it</label></h3>
+              <textarea id="message" name="message" rows="9" placeholder="What happened, and what did you do just before?"></textarea>
+            </div>
+          </div>
+
+          <div class="three">
+            <p><label for="build">Which build?</label><select id="build" name="build"><option value="Casefiles Dullsville 0.1 public test 1">Public test 1</option></select></p>
+            <p><label for="device">Your phone or PC <small>(optional)</small></label><input id="device" name="device" autocomplete="off" placeholder="Galaxy A14, for example"></p>
+            <p><label for="where">Where in the game? <small>(optional)</small></label><input id="where" name="where" autocomplete="off" placeholder="In the shop, for example"></p>
+            <p><label for="name">Your name <small>(optional)</small></label><input id="name" name="name" autocomplete="nickname"></p>
+          </div>
+
+          <p class="send"><button class="note big" id="send">Send it</button> <span id="form-says" role="alert"></span></p>
+          <p class="fine">Only the game's developer gets this. It isn't shown on the site. It's kept by Netlify, the company that hosts the site, so leave out anything private.</p>
+        </form>
+
+        <div id="sent" tabindex="-1" hidden>
+          <h3>Sent. Thank you.</h3>
+          <p>Found something else? Send as many as you like.</p>
+          <p><button type="button" class="note" id="more">Report something else</button></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Casefiles Dullsville is still being made. Things will change between builds.</p>
+  <p><a href="#top">Back to the top</a></p>
+</footer>
+
+<script src="builds.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
