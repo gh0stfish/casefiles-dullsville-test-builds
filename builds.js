@@ -16,7 +16,7 @@ const BUILDS = [
     out: true,
     date: "26 December 2026",
     android: { link: "https://github.com/gh0stfish/casefiles-dullsville-test-builds/releases/download/public-test-1/Casefiles-Dullsville-0.1-public-test-1.apk", size: "157 MB" },
-    windows: { link: "https://github.com/gh0stfish/casefiles-dullsville-test-builds/releases/download/public-test-1/Casefiles-Dullsville-0.1-public-test-1.zip", size: "130 MB" },
+    windows: { link: "https://github.com/gh0stfish/casefiles-dullsville-test-builds/releases/download/public-test-1/Casefiles-Dullsville-0.1-public-test-1.zip", size: "131 MB" },
     about: "The first build anyone can play. It has the whole prologue and the start of Chapter 1.",
     added: [
       "The prologue: a day at the shop, the walk home, and Todd's flat.",
@@ -27,6 +27,7 @@ const BUILDS = [
       "Cars on the roads, and people who go in and out of the buildings.",
       "Objective and hints, in the pause menu.",
       "It saves by itself. Press Continue on the first screen to carry on.",
+      "The photo on the first screen shows where you are in the story.",
       "Touch controls on phones. Keyboard and mouse, or a gamepad, on PC."
     ],
     fixedTitle: "Fixed since the private phone tests",
