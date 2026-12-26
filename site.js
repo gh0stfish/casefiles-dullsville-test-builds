@@ -65,7 +65,7 @@
   // ---- the voice message ----------------------------------------------------
 
   const LONGEST = 5 * 60;                    // seconds
-  const BIGGEST = 7.5 * 1024 * 1024;         // Netlify takes 8 MB for the whole report
+  const BIGGEST = 7.5 * 1024 * 1024;         // the whole report can be 8 MB
   const KINDS = [["audio/webm;codecs=opus", "webm"], ["audio/mp4", "m4a"], ["audio/ogg;codecs=opus", "ogg"]];
 
   let state = "empty";        // empty, asking, recording, done
@@ -207,14 +207,16 @@
     if (voice || picked) post.append("voice", voice || picked, (voice || picked).name);
     sending = true; $("send").disabled = true; $("send").textContent = "Sending..."; wrong("");
     try {
-      const answer = await fetch("/", { method: "POST", body: post });
+      const answer = await fetch("/report", { method: "POST", body: post });
+      if (answer.status === 429) throw new Error("too many");
       if (!answer.ok) throw new Error("answer " + answer.status);
       $("message").value = $("where").value = $("voice").value = "";
       try { localStorage.removeItem("report-message"); localStorage.removeItem("report-where"); } catch (x) {}
       forget(); says("Up to 5 minutes. You can listen to it before you send it.");
       $("form").hidden = true; $("sent").hidden = false; $("sent").focus();
     } catch (x) {
-      wrong("It didn't send. Nothing is lost: check your internet and press Send again.");
+      wrong(x.message === "too many" ? "That's a lot of reports at once. Nothing is lost: wait a minute and press Send again."
+        : "It didn't send. Nothing is lost: check your internet and press Send again.");
     }
     sending = false; $("send").disabled = false; $("send").textContent = "Send it";
   };

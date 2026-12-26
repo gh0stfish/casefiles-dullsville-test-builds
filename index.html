@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Casefiles Dullsville test builds</title>
+<script>if (location.protocol === "http:" && location.hostname !== "localhost") location.protocol = "https:";   // the microphone needs https</script>
 <meta name="description" content="Download the test builds of Casefiles Dullsville, a pixel detective game for Android and Windows, see what changed in each one, and report problems by voice or in writing.">
 <meta property="og:title" content="Casefiles Dullsville test builds">
 <meta property="og:description" content="Play a test build, then say what's wrong with it. For Android and Windows.">
@@ -89,9 +90,8 @@
     <div class="wide">
       <h2>Report a problem</h2>
       <div class="sheet form">
-        <!-- Netlify reads this form when the site goes online, and keeps what people send. -->
-        <form id="form" name="report" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="website">
-          <input type="hidden" name="form-name" value="report">
+        <!-- Sent to cloudflare/worker.js, which keeps what people send. -->
+        <form id="form" action="/report" method="POST" enctype="multipart/form-data">
           <p class="trap" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
 
           <p class="intro">Say it or type it, whichever is easier. You can do both.</p>
@@ -126,7 +126,7 @@
           </div>
 
           <p class="send"><button class="note big" id="send">Send it</button> <span id="form-says" role="alert"></span></p>
-          <p class="fine">Only the game's developer gets this. It isn't shown on the site. It's kept by Netlify, the company that hosts the site, so leave out anything private.</p>
+          <p class="fine">Only the game's developer gets this. It isn't shown on the site. It's kept by Cloudflare, the company that hosts the site, so leave out anything private.</p>
         </form>
 
         <div id="sent" tabindex="-1" hidden>
