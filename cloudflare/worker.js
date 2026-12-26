@@ -1,7 +1,7 @@
 // Takes the reports testers send from the page, and shows them to the developer at /reports.
 // Cloudflare serves the page itself. This only runs for addresses that aren't one of the page's files.
 //
-// It needs: REPORTS (a KV namespace), SENDING and READING (rate limits), REPORTS_PASSWORD (a secret).
+// It needs: REPORTS (a KV namespace), SENDING and READING (rate limits), REPORT_PASSWORD (a secret).
 
 const BIGGEST = 8 * 1024 * 1024;           // bytes, for the whole report
 const FIELDS = { message: 50000, build: 100, device: 200, where: 300, name: 100 };       // longest each can be
@@ -66,8 +66,8 @@ async function take(request, env, url) {
 // ---- the developer reads them -----------------------------------------------
 
 async function show(request, env, url) {
-  const password = env.REPORTS_PASSWORD || "";
-  if (password.length < SHORTEST_PASSWORD) return say(503, `This page is closed until it has a password. In Cloudflare, give this Worker a secret called REPORTS_PASSWORD, ${SHORTEST_PASSWORD} letters or longer.`);
+  const password = env.REPORT_PASSWORD || "";
+  if (password.length < SHORTEST_PASSWORD) return say(503, `This page is closed until it has a password. In Cloudflare, give this Worker a secret called REPORT_PASSWORD, ${SHORTEST_PASSWORD} letters or longer.`);
   if (!(await env.READING.limit({ key: visitor(request) })).success) return say(429, "Too many tries. Wait a minute.");
   if (!(await same(given(request), password))) return say(401, "The password is needed to read the reports.", { "WWW-Authenticate": 'Basic realm="Casefiles Dullsville reports", charset="UTF-8"' });
 

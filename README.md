@@ -28,4 +28,4 @@ A Cloudflare Worker called `casefiles-dullsville`. The page and its pictures are
 | `REPORTS` | KV namespace `casefiles-dullsville-reports`, where reports are kept |
 | `SENDING` | Rate limit, 10 a minute |
 | `READING` | Rate limit, 60 a minute |
-| `REPORTS_PASSWORD` | Secret, 12 letters or longer. `/reports` stays closed without it |
+| `REPORT_PASSWORD` | Secret, 12 letters or longer. `/reports` stays closed without it |
